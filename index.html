@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Website Profil Semantik Mahasiswa Ilmu Komputer Universitas Halu Oleo bertema Demon Slayer untuk UAS Semantik Web.">
+  <title>Profil Semantik - Demon Slayer Edition</title>
+  <!-- Google Fonts: Cinzel (Japanese aesthetic headings), Plus Jakarta Sans (Clean body) & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800;900&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <!-- Link CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Metadata Semantik Schema.org (JSON-LD) - Kriteria A3 & A4 -->
+  <script id="semantic-jsonld" type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://example.com/profile#mahasiswa",
+        "name": "Muhammad Safril",
+        "jobTitle": "Mahasiswa Ilmu Komputer",
+        "identifier": "F1G123009",
+        "url": "https://example.com/portfolio-uas",
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "@id": "https://uho.ac.id",
+          "name": "Universitas Halu Oleo",
+          "url": "https://uho.ac.id",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Kendari",
+            "addressRegion": "Sulawesi Tenggara",
+            "addressCountry": "ID"
+          }
+        },
+        "memberOf": {
+          "@type": "Organization",
+          "@id": "https://example.com/org/hmj-ilkom",
+          "name": "[Nama Organisasi, misal: HMJ Ilmu Komputer UHO]",
+          "alternateName": "Organisasi Mahasiswa"
+        },
+        "knowsAbout": [
+          {
+            "@type": "DefinedTerm",
+            "@id": "https://example.com/skills/semantic-web",
+            "name": "Semantik Web",
+            "description": "Pemodelan data terstruktur menggunakan RDF, JSON-LD, dan ontologi web."
+          },
+          {
+            "@type": "DefinedTerm",
+            "@id": "https://example.com/skills/web-development",
+            "name": "Web Development",
+            "description": "Pengembangan antarmuka website menggunakan HTML5, CSS3, dan JavaScript."
+          }
+        ]
+      },
+      {
+        "@type": "Project",
+        "@id": "https://example.com/projects/web-profil",
+        "name": "Website Profil Semantik",
+        "description": "Projek website profil pribadi dengan integrasi metadata terstruktur menggunakan format JSON-LD.",
+        "creator": {
+          "@id": "https://example.com/profile#mahasiswa"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+
+  <!-- Wisteria Petal Particles Canvas -->
+  <canvas id="petal-canvas"
+    style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0.4;"></canvas>
+
+  <!-- Floating Toggle Button for Nezuko's Box Customizer (A1 & Exporter) -->
+  <button class="customizer-toggle" id="customizer-toggle-btn" title="Sesuaikan Data Profil (Nezuko's Box)">
+    <div class="box-icon">
+      <span class="box-lock"></span>
+    </div>
+    <span class="pulse-ring"></span>
+  </button>
+
+  <!-- Nezuko's Box Drawer Panel (Live Customizer) -->
+  <aside class="customizer-drawer" id="customizer-drawer">
+    <div class="drawer-header">
+      <h2>Kotak Kustomisasi</h2>
+      <p class="subtitle-japanese">Nezuko's Box Editor</p>
+      <button class="drawer-close" id="drawer-close-btn">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <p class="drawer-intro">Masukkan data diri Anda di bawah ini. Halaman web, graf semantik, dan kode JSON-LD akan
+        diperbarui secara otomatis!</p>
+
+      <div class="form-group">
+        <label for="input-nama">Nama Lengkap</label>
+        <input type="text" id="input-nama" value="Muhammad Safril" placeholder="Masukkan Nama Anda">
+      </div>
+
+      <div class="form-group">
+        <label for="input-nim">NIM</label>
+        <input type="text" id="input-nim" value="F1G123009" placeholder="Contoh: F1G123009">
+      </div>
+
+      <div class="form-group">
+        <label for="input-jurusan">Jurusan / Program Studi</label>
+        <input type="text" id="input-jurusan" value="Ilmu Komputer" placeholder="Contoh: Ilmu Komputer">
+      </div>
+
+      <div class="form-group">
+        <label for="input-sekolah">Sekolah Asal (SMA/SMK)</label>
+        <input type="text" id="input-sekolah" value="SMA N1 SENTANI" placeholder="Contoh: SMA N1 SENTANI">
+      </div>
+
+      <div class="form-group">
+        <label for="input-organisasi">Nama Organisasi</label>
+        <input type="text" id="input-organisasi" value="HMPS ILMU KOMPUTER" placeholder="Masukkan nama organisasi">
+      </div>
+
+      <div class="form-group">
+        <label for="input-jabatan-org">Jabatan / Divisi</label>
+        <input type="text" id="input-jabatan-org" value="Devisi Minat dan Bakat" placeholder="Contoh: Ketua HMJ">
+      </div>
+
+      <div class="form-group">
+        <label for="input-deskripsi-org">Deskripsi Peran Organisasi</label>
+        <textarea id="input-deskripsi-org" rows="3"
+          placeholder="Deskripsikan peran atau tanggung jawab Anda dalam organisasi ini...">Bertanggung jawab dalam mengelola komunikasi eksternal organisasi, mempublikasikan kegiatan sosial di media sosial, serta berkolaborasi dalam kepanitiaan event jurusan.</textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="input-github">Username GitHub</label>
+        <input type="text" id="input-github" value="MuhammadSafril" placeholder="Contoh: username">
+      </div>
+
+      <div class="form-group">
+        <label for="input-linkedin">LinkedIn (Full URL)</label>
+        <input type="text" id="input-linkedin" value="#" placeholder="https://linkedin.com/in/username">
+      </div>
+
+      <div class="form-group">
+        <label for="input-email">Alamat Email</label>
+        <input type="email" id="input-email" value="Muhammadsafril1304@gmail.com" placeholder="Contoh: 1304@gmail.com">
+      </div>
+    </div>
+    <div class="drawer-footer">
+      <button class="btn-action btn-export" id="btn-export-html">
+        <span class="btn-icon">⚡</span> Ekspor File HTML Baru
+      </button>
+      <p class="export-note">*Mengunduh file index.html mandiri yang sudah terupdate dengan data Anda.</p>
+    </div>
+  </aside>
+
+  <!-- Background overlay when drawer is open -->
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar" id="main-header">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">profil<span class="highlight">SEMANTICS</span></a>
+      <nav class="nav-links">
+        <a href="#hero">Beranda</a>
+        <a href="#education">Pendidikan</a>
+        <a href="#skills">Keahlian</a>
+        <a href="#organizations">Organisasi</a>
+        <a href="#semantic-section" class="nav-btn-highlight">Graf Semantik</a>
+      </nav>
+      <div class="nav-status">
+        <span class="status-indicator"></span> ONLINE
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section 1: Identitas Diri (Hero) -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="profile-badge">
+            <span class="badge-accent"></span>
+            Semantik Web Corps &bull; UHO
+          </div>
+          <h1 class="hero-title">
+            <span class="japanese-title">呼吸法</span>
+            HALO, Saya <br>
+            <span class="text-gradient dyn-nama"> MUHAMMAD SAFRIL</span>
+          </h1>
+          <p class="hero-nim">NIM. <span class="highlight-alt dyn-nim">F1G123009</span></p>
+          <p class="hero-description">
+            Saya adalah mahasiswa aktif di Program Studi <span class="dyn-jurusan text-white font-semibold">Ilmu
+              Komputer</span>, Universitas Halu Oleo. Saya menerapkan teknologi Semantik Web untuk memetakan pengetahuan
+            secara terstruktur menggunakan ontologi RDF, JSON-LD, serta menyajikannya dalam estetika web premium bertema
+            Demon Slayer.
+          </p>
+          <div class="hero-actions">
+            <a href="#semantic-section" class="btn btn-primary btn-water">
+              <span class="btn-wave-effect"></span>
+              Lihat Graf Semantik
+            </a>
+            <a href="#education" class="btn btn-secondary btn-traditional">Riwayat Perjalanan</a>
+          </div>
+        </div>
+
+        <div class="hero-image-container">
+          <div class="profile-card-wrapper">
+            <div class="profile-card">
+              <!-- Decorative traditional corners -->
+              <div class="card-corner corner-tl"></div>
+              <div class="card-corner corner-tr"></div>
+              <div class="card-corner corner-bl"></div>
+              <div class="card-corner corner-br"></div>
+
+              <!-- Avatar Frame with Water Wave effect -->
+              <div class="avatar-placeholder">
+                <img src="assets/profil.jpeg" alt="Foto profil Muhammad Safril" class="profile-photo">
+              </div>
+
+
+              <div class="profile-card-info">
+                <h3 class="dyn-nama">Muhammad Safril</h3>
+                <p class="dyn-jurusan">Ilmu Komputer</p>
+                <p class="profile-affiliation">Universitas Halu Oleo</p>
+                <div class="social-links">
+                  <a href="#" class="dyn-github" target="_blank" title="GitHub">GH</a>
+                  <a href="#" class="dyn-linkedin" target="_blank" title="LinkedIn">LN</a>
+                  <a href="mailto:email@uho.ac.id" class="dyn-email" title="Email">EM</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Background decorative water breathing stroke -->
+      <div class="wave-bg-element"></div>
+    </section>
+
+    <!-- Section 2: Riwayat Pendidikan -->
+    <section id="education" class="section bg-light border-y">
+      <div class="container">
+        <div class="section-header">
+          <span class="subtitle">Perjalanan Akademi</span>
+          <h2 class="section-title">Gerbang Pendidikan</h2>
+          <div class="divider"></div>
+        </div>
+
+        <div class="timeline">
+          <!-- Item 1: Universitas -->
+          <div class="timeline-item">
+            <div class="timeline-dot dot-uho"></div>
+            <div class="timeline-date">2022 - Sekarang</div>
+            <div class="timeline-content content-uho">
+              <h3 class="dyn-universitas">Universitas Halu Oleo</h3>
+              <h4 class="dyn-jurusan">S1 - Ilmu Komputer</h4>
+              <p>Mendalami konsep dasar Rekayasa Perangkat Lunak, Basis Data Relasional, serta pemodelan data semantik
+                menggunakan kerangka kerja Semantic Web (RDF, JSON-LD, RDF-Schema) untuk mengintegrasikan data cerdas
+                berbasis web.</p>
+              <span class="timeline-badge badge-water">Pilar Utama</span>
+            </div>
+          </div>
+
+          <!-- Item 2: SMA/SMK -->
+          <div class="timeline-item">
+            <div class="timeline-dot dot-school"></div>
+            <div class="timeline-date">2019 - 2022</div>
+            <div class="timeline-content content-school">
+              <h3 class="dyn-sekolah">[Nama Sekolah SMA/SMK Anda]</h3>
+              <h4>MIPA / Rekayasa Perangkat Lunak</h4>
+              <p>Mengawali ketertarikan pada dasar pemrograman web dan konsep matematika komputasi dasar di tingkat
+                menengah atas.</p>
+              <span class="timeline-badge badge-flame">Gerbang Awal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Daftar Skill -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="subtitle">Kemampuan</span>
+          <h2 class="section-title">Skills</h2>
+          <div class="divider"></div>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Skill Category 1 (Water Breathing - Web Technology) -->
+          <div class="skill-category category-water">
+            <div class="category-header">
+              <span class="cat-icon">🌊</span>
+              <h3>Web Development (Web Dev)</h3>
+            </div>
+            <div class="skill-list">
+              <div class="skill-item">
+                <div class="skill-info">
+                  <span>HTML5 &amp; CSS3 (Struktur Halaman)</span>
+                  <span class="skill-percent">90%</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill fill-water" style="width: 90%;"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-info">
+                  <span>JavaScript ES6 (Logika &amp; Interaktivitas)</span>
+                  <span class="skill-percent">80%</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill fill-water" style="width: 80%;"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-info">
+                  <span>Semantik Web (RDF &amp; JSON-LD)</span>
+                  <span class="skill-percent">85%</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill fill-water" style="width: 85%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skill Category 2 (Thunder/Fire Breathing - Tools & Backend) -->
+          <div class="skill-category category-thunder">
+            <div class="category-header">
+              <span class="cat-icon">⚡</span>
+              <h3>Pernapasan Petir (Alat &amp; Basis Data)</h3>
+            </div>
+            <div class="skill-list">
+              <div class="skill-item">
+                <div class="skill-info">
+                  <span>Git &amp; Version Control (GitHub)</span>
+                  <span class="skill-percent">80%</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill fill-thunder" style="width: 80%;"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-info">
+                  <span>Python / PHP (Logika &amp; Server)</span>
+                  <span class="skill-percent">75%</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill fill-thunder" style="width: 75%;"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-info">
+                  <span>Laravel (Framework)</span>
+                  <span class="skill-percent">70%</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill fill-thunder" style="width: 70%;"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-info">
+                  <span>SQL / NoSQL (Manajemen Data)</span>
+                  <span class="skill-percent">70%</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill fill-thunder" style="width: 70%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Keterlibatan Organisasi -->
+    <section id="organizations" class="section bg-light border-y">
+      <div class="container">
+        <div class="section-header">
+          <span class="subtitle">Organisasi</span>
+          <h2 class="section-title">Korps Organisasi</h2>
+          <div class="divider"></div>
+        </div>
+
+        <div class="org-grid">
+          <!-- Org 1 (HMJ) -->
+          <div class="org-card card-hmj">
+            <div class="org-pattern-overlay pattern-asanoha"></div>
+            <div class="org-badge">HMJ / UKM</div>
+            <span class="dyn-tahun-org org-meta">2023 - Sekarang</span>
+            <h3 class="dyn-organisasi org-title">HMPS ILMU KOMPUTER</h3>
+            <p class="dyn-jabatan-org org-role">Devisi Minat dan Bakat</p>
+            <p class="dyn-deskripsi-org org-desc">Mengkoordinasikan latihan dasar kepemimpinan, mengatur fast tournament
+              mingguan, serta mengembangkan minat dan bakat anggota organisasi.</p>
+          </div>
+
+          <!-- Org 2 (Event) -->
+          <div class="org-card card-event">
+            <div class="org-pattern-overlay pattern-uroko"></div>
+            <div class="org-badge">Kepanitiaan</div>
+            <div class="org-meta">2023 (4 Bulan)</div>
+            <h3 class="org-title">Devisi Minat dan Bakat Event</h3>
+            <p class="org-role">Ketua Divisi Perlengkapan</p>
+            <p class="org-desc">Latihan dasar kepemimpinan dan fast tournament tiap minggu.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Visualisasi Semantik & Inspector (A3 & A4 - KRUSIAL) -->
+    <section id="semantic-section" class="section border-b">
+      <div class="container">
+        <div class="section-header">
+          <span class="subtitle">Hubungan Triple RDF</span>
+          <h2 class="section-title">Gulungan Graf Semantik</h2>
+          <p class="section-subtitle-desc">Arahkan kursor Anda ke lingkaran (node) dalam gulungan rahasia di bawah ini
+            untuk melihat tebasan pedang relasi semantik!</p>
+          <div class="divider"></div>
+        </div>
+
+        <div class="scroll-wrapper">
+          <div class="scroll-wood wood-left"></div>
+          <div class="scroll-paper">
+            <!-- SVG Interactive Graph (A4) -->
+            <svg class="rdf-graph" id="rdf-graph-svg" viewBox="0 0 800 500" width="100%" height="100%">
+              <defs>
+                <!-- Arrow Marker Definition -->
+                <marker id="arrow" viewBox="0 0 10 10" refX="28" refY="5" markerWidth="6" markerHeight="6"
+                  orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="rgba(0, 243, 255, 0.8)" />
+                </marker>
+                <marker id="arrow-flame" viewBox="0 0 10 10" refX="28" refY="5" markerWidth="6" markerHeight="6"
+                  orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="rgba(255, 69, 0, 0.8)" />
+                </marker>
+
+                <!-- Glowing Filter -->
+                <filter id="glow-water" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="4" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+                <filter id="glow-flame" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="4" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- Relational Links (Lines) -->
+              <!-- Mahasiswa -> UHO (alumniOf) -->
+              <path id="link-uho" class="graph-link path-water" d="M 400 250 L 400 90" marker-end="url(#arrow)"
+                filter="url(#glow-water)" />
+              <!-- Mahasiswa -> HMJ (memberOf) -->
+              <path id="link-hmj" class="graph-link path-water" d="M 400 250 L 180 370" marker-end="url(#arrow)"
+                filter="url(#glow-water)" />
+              <!-- Mahasiswa -> Skill 1 (knowsAbout) -->
+              <path id="link-skill1" class="graph-link path-water" d="M 400 250 L 150 200" marker-end="url(#arrow)"
+                filter="url(#glow-water)" />
+              <!-- Mahasiswa -> Skill 2 (knowsAbout) -->
+              <path id="link-skill2" class="graph-link path-water" d="M 400 250 L 650 200" marker-end="url(#arrow)"
+                filter="url(#glow-water)" />
+              <!-- Project -> Mahasiswa (creator) -->
+              <path id="link-project" class="graph-link path-flame" d="M 620 370 L 400 250"
+                marker-end="url(#arrow-flame)" filter="url(#glow-flame)" />
+
+              <!-- Graph Nodes -->
+              <!-- 1. Central: Mahasiswa (Person) -->
+              <g class="graph-node" id="node-mahasiswa">
+                <circle cx="400" cy="250" r="55" class="node-circle circle-center" />
+                <!-- Subtle checkerboard pattern boundary -->
+                <circle cx="400" cy="250" r="58" class="node-ring-tanjiro" />
+                <text x="400" y="245" class="node-text text-bold text-center-node" id="svg-node-mahasiswa">[Nama
+                  Anda]</text>
+                <text x="400" y="265" class="node-subtext">schema:Person</text>
+              </g>
+
+              <!-- 2. College Node (UHO) -->
+              <g class="graph-node" id="node-uho">
+                <circle cx="400" cy="90" r="42" class="node-circle circle-uho" />
+                <text x="400" y="85" class="node-text text-bold">Univ Halu Oleo</text>
+                <text x="400" y="102" class="node-subtext">CollegeOrUniversity</text>
+              </g>
+
+              <!-- 3. Organization Node (HMJ) -->
+              <g class="graph-node" id="node-hmj">
+                <circle cx="180" cy="370" r="42" class="node-circle circle-hmj" />
+                <text x="180" y="365" class="node-text font-small font-bold" id="svg-node-org">Organisasi</text>
+                <text x="180" y="382" class="node-subtext">Organization</text>
+              </g>
+
+              <!-- 4. Skill 1 Node (Semantik Web) -->
+              <g class="graph-node" id="node-skill1">
+                <circle cx="150" cy="200" r="38" class="node-circle circle-skill" />
+                <text x="150" y="196" class="node-text font-small">Semantik Web</text>
+                <text x="150" y="210" class="node-subtext">DefinedTerm</text>
+              </g>
+
+              <!-- 5. Skill 2 Node (Web Dev) -->
+              <g class="graph-node" id="node-skill2">
+                <circle cx="650" cy="200" r="38" class="node-circle circle-skill" />
+                <text x="650" y="196" class="node-text font-small">Web Dev</text>
+                <text x="650" y="210" class="node-subtext">DefinedTerm</text>
+              </g>
+
+              <!-- 6. Project Node (Website) -->
+              <g class="graph-node" id="node-project">
+                <circle cx="620" cy="370" r="42" class="node-circle circle-project" />
+                <text x="620" y="365" class="node-text font-small text-bold">Website Profil</text>
+                <text x="620" y="382" class="node-subtext">Project</text>
+              </g>
+
+              <!-- Edge labels (Predicates) -->
+              <g class="link-label"><text x="400" y="165" class="edge-text">schema:alumniOf</text></g>
+              <g class="link-label"><text x="290" y="190" class="edge-text">schema:knowsAbout</text></g>
+              <g class="link-label"><text x="510" y="200" class="edge-text">schema:knowsAbout</text></g>
+              <g class="link-label"><text x="310" y="300" class="edge-text">schema:memberOf</text></g>
+              <g class="link-label"><text x="510" y="325" class="edge-text accent-red">schema:creator</text></g>
+            </svg>
+          </div>
+          <div class="scroll-wood wood-right"></div>
+        </div>
+
+        <div class="semantic-interactive-box">
+          <!-- RDF Triple Detail Card -->
+          <div class="rdf-info-card" id="rdf-info-card">
+            <div class="rdf-card-accent"></div>
+            <h3 id="rdf-info-title">Detail Hubungan Semantik</h3>
+            <p id="rdf-info-desc">Arahkan kursor Anda pada node lingkaran di atas gulungan untuk membedah relasi
+              Subjek-Predikat-Objek serta penjelasannya sesuai standar Semantic Web.</p>
+          </div>
+
+          <!-- Code Inspector & copy block (A3 & A5) -->
+          <div class="code-inspector-container">
+            <div class="inspector-header">
+              <span class="console-dot dot-r"></span>
+              <span class="console-dot dot-y"></span>
+              <span class="console-dot dot-g"></span>
+              <span class="console-title">JSON-LD Metadata Inspector (Schema.org)</span>
+              <button class="btn-copy-code" id="btn-copy-jsonld">Salin JSON-LD</button>
+            </div>
+            <pre class="inspector-code"><code id="code-output"></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-crest">藤</div>
+      <p>&copy; 2026 Universitas Halu Oleo. All rights reserved.</p>
+      <p class="footer-note">Dibuat khusus untuk penilaian UAS Semantik Web &bull; Menggunakan Relasi Schema.org
+        Terstruktur</p>
+    </div>
+  </footer>
+
+  <!-- Link JavaScript -->
+  <script>
+    // Logic for Drawer Toggle
+    const customizerToggle = document.getElementById('customizer-toggle-btn');
+    const customizerDrawer = document.getElementById('customizer-drawer');
+    const drawerClose = document.getElementById('drawer-close-btn');
+    const drawerOverlay = document.getElementById('drawer-overlay');
+
+    function openDrawer() {
+      customizerDrawer.classList.add('open');
+      drawerOverlay.classList.add('visible');
+      customizerToggle.style.transform = 'scale(0) rotate(180deg)';
+    }
+
+    function closeDrawer() {
+      customizerDrawer.classList.remove('open');
+      drawerOverlay.classList.remove('visible');
+      customizerToggle.style.transform = 'scale(1) rotate(0deg)';
+    }
+
+    customizerToggle.addEventListener('click', openDrawer);
+    drawerClose.addEventListener('click', closeDrawer);
+    drawerOverlay.addEventListener('click', closeDrawer);
+
+    // Initial Default Data Object
+    const data = {
+      nama: "[Nama Lengkap Anda]",
+      nim: "[NIM Anda, contoh: E1E122001]",
+      jurusan: "Ilmu Komputer",
+      sekolah: "[Nama Sekolah SMA/SMK Anda]",
+      organisasi: "[Nama Organisasi, misal: HMJ Ilmu Komputer UHO]",
+      jabatanOrg: "Devisi Minat dan Bakat",
+      deskripsiOrg: "Bertanggung jawab dalam mengelola komunikasi eksternal organisasi, mempublikasikan kegiatan sosial di media sosial, serta berkolaborasi dalam kepanitiaan event jurusan.",
+      github: "#",
+      linkedin: "#",
+      email: "email@uho.ac.id",
+      universitas: "Universitas Halu Oleo",
+      sk1: "Semantik Web",
+      sk2: "Web Development"
+    };
+
+    // Live update DOM and JSON-LD
+    const inputs = {
+      nama: document.getElementById('input-nama'),
+      nim: document.getElementById('input-nim'),
+      jurusan: document.getElementById('input-jurusan'),
+      sekolah: document.getElementById('input-sekolah'),
+      organisasi: document.getElementById('input-organisasi'),
+      jabatanOrg: document.getElementById('input-jabatan-org'),
+      deskripsiOrg: document.getElementById('input-deskripsi-org'),
+      github: document.getElementById('input-github'),
+      linkedin: document.getElementById('input-linkedin'),
+      email: document.getElementById('input-email')
+    };
+
+    function updateProfile() {
+      // 1. Get values
+      data.nama = inputs.nama.value || "[Nama Lengkap Anda]";
+      data.nim = inputs.nim.value || "[NIM Anda, contoh: E1E122001]";
+      data.jurusan = inputs.jurusan.value || "Ilmu Komputer";
+      data.sekolah = inputs.sekolah.value || "[Nama Sekolah SMA/SMK Anda]";
+      data.organisasi = inputs.organisasi.value || "[Nama Organisasi]";
+      data.jabatanOrg = inputs.jabatanOrg.value || "Anggota Organisasi";
+      data.deskripsiOrg = inputs.deskripsiOrg.value || "";
+      data.github = inputs.github.value || "#";
+      data.linkedin = inputs.linkedin.value || "#";
+      data.email = inputs.email.value || "email@uho.ac.id";
+
+      // 2. Update Web DOM Texts
+      document.querySelectorAll('.dyn-nama').forEach(el => el.textContent = data.nama);
+      document.querySelectorAll('.dyn-nim').forEach(el => el.textContent = data.nim);
+      document.querySelectorAll('.dyn-jurusan').forEach(el => el.textContent = data.jurusan);
+      document.querySelectorAll('.dyn-sekolah').forEach(el => el.textContent = data.sekolah);
+      document.querySelectorAll('.dyn-organisasi').forEach(el => el.textContent = data.organisasi);
+      document.querySelectorAll('.dyn-jabatan-org').forEach(el => el.textContent = data.jabatanOrg);
+      document.querySelectorAll('.dyn-deskripsi-org').forEach(el => el.textContent = data.deskripsiOrg);
+
+      // Update Social Hrefs
+      document.querySelectorAll('.dyn-github').forEach(el => el.href = data.github.startsWith('http') || data.github === '#' ? data.github : 'https://github.com/' + data.github);
+      document.querySelectorAll('.dyn-linkedin').forEach(el => el.href = data.linkedin);
+      document.querySelectorAll('.dyn-email').forEach(el => el.href = data.email.startsWith('mailto:') ? data.email : 'mailto:' + data.email);
+
+      // 3. Update SVG Graph texts
+      const svgMahasiswaName = document.getElementById('svg-node-mahasiswa');
+      if (svgMahasiswaName) {
+        svgMahasiswaName.textContent = data.nama.split(' ')[0] + (data.nama.split(' ')[1] ? ' ' + data.nama.split(' ')[1][0] + '.' : '');
+      }
+      const svgOrgName = document.getElementById('svg-node-org');
+      if (svgOrgName) {
+        svgOrgName.textContent = data.organisasi.substring(0, 12) + (data.organisasi.length > 12 ? '...' : '');
+      }
+
+      // 4. Regenerate JSON-LD schema
+      const jsonLdObj = {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://example.com/profile#mahasiswa",
+            "name": data.nama,
+            "jobTitle": "Mahasiswa " + data.jurusan,
+            "identifier": data.nim,
+            "url": "https://example.com/portfolio-uas",
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "@id": "https://uho.ac.id",
+              "name": data.universitas,
+              "url": "https://uho.ac.id",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Kendari",
+                "addressRegion": "Sulawesi Tenggara",
+                "addressCountry": "ID"
+              }
+            },
+            "memberOf": {
+              "@type": "Organization",
+              "@id": "https://example.com/org/hmj-ilkom",
+              "name": data.organisasi,
+              "alternateName": "Organisasi Mahasiswa"
+            },
+            "knowsAbout": [
+              {
+                "@type": "DefinedTerm",
+                "@id": "https://example.com/skills/semantic-web",
+                "name": data.sk1,
+                "description": "Pemodelan data terstruktur menggunakan RDF, JSON-LD, dan ontologi web."
+              },
+              {
+                "@type": "DefinedTerm",
+                "@id": "https://example.com/skills/web-development",
+                "name": data.sk2,
+                "description": "Pengembangan antarmuka website menggunakan HTML5, CSS3, dan JavaScript."
+              }
+            ]
+          },
+          {
+            "@type": "Project",
+            "@id": "https://example.com/projects/web-profil",
+            "name": "Website Profil Semantik",
+            "description": "Projek website profil pribadi dengan integrasi metadata terstruktur menggunakan format JSON-LD.",
+            "creator": {
+              "@id": "https://example.com/profile#mahasiswa"
+            }
+          }
+        ]
+      };
+
+      // Set inside the head script block
+      const scriptTag = document.getElementById('semantic-jsonld');
+      if (scriptTag) {
+        scriptTag.textContent = JSON.stringify(jsonLdObj, null, 2);
+      }
+
+      // Display in Code Inspector
+      const codeOutput = document.getElementById('code-output');
+      if (codeOutput) {
+        codeOutput.textContent = JSON.stringify(jsonLdObj, null, 2);
+      }
+    }
+
+    // Attach listener to inputs
+    Object.keys(inputs).forEach(key => {
+      inputs[key].addEventListener('input', updateProfile);
+    });
+
+    // Run once on load
+    updateProfile();
+
+    // Exporter functionality
+    document.getElementById('btn-export-html').addEventListener('click', () => {
+      const clone = document.cloneNode(true);
+
+      // Sync form input elements to 'value' attributes so they are persistent
+      const inputElMappings = {
+        'nama': 'input-nama',
+        'nim': 'input-nim',
+        'jurusan': 'input-jurusan',
+        'sekolah': 'input-sekolah',
+        'organisasi': 'input-organisasi',
+        'jabatanOrg': 'input-jabatan-org',
+        'deskripsiOrg': 'input-deskripsi-org',
+        'github': 'input-github',
+        'linkedin': 'input-linkedin',
+        'email': 'input-email'
+      };
+      Object.values(inputElMappings).forEach(elId => {
+        const originalInput = document.getElementById(elId);
+        const clonedInput = clone.getElementById(elId);
+        if (originalInput && clonedInput) {
+          if (originalInput.tagName === 'TEXTAREA') {
+            clonedInput.textContent = originalInput.value;
+          } else {
+            clonedInput.setAttribute('value', originalInput.value);
+          }
+        }
+      });
+
+      // Get html text string
+      const htmlContent = "<!DOCTYPE html>\n" + clone.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    // Copy to clipboard JSON-LD
+    document.getElementById('btn-copy-jsonld').addEventListener('click', () => {
+      const codeOutput = document.getElementById('code-output').textContent;
+      navigator.clipboard.writeText(codeOutput).then(() => {
+        const copyBtn = document.getElementById('btn-copy-jsonld');
+        copyBtn.textContent = 'Berhasil Disalin!';
+        copyBtn.style.background = 'rgba(0, 243, 255, 0.2)';
+        copyBtn.style.color = '#00f3ff';
+
+        setTimeout(() => {
+          copyBtn.textContent = 'Salin JSON-LD';
+          copyBtn.style.background = 'rgba(255, 255, 255, 0.05)';
+          copyBtn.style.color = 'var(--text-main)';
+        }, 2000);
+      });
+    });
+
+    // SVG Node Interactivity Details
+    const nodeDescriptions = {
+      'node-mahasiswa': {
+        title: "Subjek Utama: Mahasiswa (Person)",
+        desc: "Entitas inti yang merepresentasikan diri Anda (<b>schema:Person</b>) dalam sistem akademik Universitas Halu Oleo. Node ini bertindak sebagai subjek utama dari relasi yang dipetakan."
+      },
+      'node-uho': {
+        title: "Relasi: schema:alumniOf (Pendidikan)",
+        desc: "<b>Subjek:</b> Mahasiswa (Person)<br><b>Predikat:</b> schema:alumniOf<br><b>Objek:</b> Universitas Halu Oleo (CollegeOrUniversity)<br><br>Menghubungkan entitas diri Anda dengan institusi Universitas Halu Oleo sebagai tempat mengenyam pendidikan tinggi."
+      },
+      'node-hmj': {
+        title: "Relasi: schema:memberOf (Organisasi)",
+        desc: "<b>Subjek:</b> Mahasiswa (Person)<br><b>Predikat:</b> schema:memberOf<br><b>Objek:</b> Nama Organisasi (Organization)<br><br>Mendeklarasikan keanggotaan mahasiswa pada organisasi/HMJ. Menunjukkan hubungan partisipasi aktif di lingkungan kampus."
+      },
+      'node-skill1': {
+        title: "Relasi: schema:knowsAbout (Skill Semantik)",
+        desc: "<b>Subjek:</b> Mahasiswa (Person)<br><b>Predikat:</b> schema:knowsAbout<br><b>Objek:</b> Semantik Web (DefinedTerm)<br><br>Menjelaskan kompetensi teoretis dan praktis mahasiswa mengenai teknologi web semantik, RDF, dan format data terstruktur JSON-LD."
+      },
+      'node-skill2': {
+        title: "Relasi: schema:knowsAbout (Skill Web)",
+        desc: "<b>Subjek:</b> Mahasiswa (Person)<br><b>Predikat:</b> schema:knowsAbout<br><b>Objek:</b> Web Development (DefinedTerm)<br><br>Mendeklarasikan kemahiran teknis mahasiswa dalam membangun antarmuka web interaktif menggunakan HTML, CSS, dan JavaScript."
+      },
+      'node-project': {
+        title: "Relasi: schema:creator (Penciptaan)",
+        desc: "<b>Subjek:</b> Website Profil (Project)<br><b>Predikat:</b> schema:creator<br><b>Objek:</b> Mahasiswa (Person)<br><br>Relasi terbalik yang menyatakan bahwa projek web ini diciptakan oleh Mahasiswa terkait. Memenuhi kriteria keterhubungan semantik lintas entitas."
+      }
+    };
+
+    const rdfTitle = document.getElementById('rdf-info-title');
+    const rdfDesc = document.getElementById('rdf-info-desc');
+    const rdfCard = document.getElementById('rdf-info-card');
+
+    document.querySelectorAll('.graph-node').forEach(node => {
+      node.addEventListener('mouseover', () => {
+        const id = node.id;
+        const details = nodeDescriptions[id];
+        if (details) {
+          rdfTitle.innerHTML = details.title;
+          rdfDesc.innerHTML = details.desc;
+
+          // Add highlight styling
+          rdfCard.style.borderColor = id === 'node-project' ? 'rgba(255, 69, 0, 0.8)' : 'rgba(0, 243, 255, 0.8)';
+          rdfCard.style.boxShadow = id === 'node-project' ? '0 0 15px rgba(255, 69, 0, 0.15)' : '0 0 15px rgba(0, 243, 255, 0.15)';
+
+          // Highlight matching lines in SVG
+          document.querySelectorAll('.graph-link').forEach(link => link.style.opacity = '0.15');
+
+          if (id === 'node-mahasiswa') {
+            document.querySelectorAll('.graph-link').forEach(link => link.style.opacity = '1');
+          } else {
+            const linkId = 'link-' + id.replace('node-', '');
+            const targetLink = document.getElementById(linkId);
+            if (targetLink) {
+              targetLink.style.opacity = '1';
+              targetLink.style.strokeWidth = '3px';
+            }
+          }
+        }
+      });
+
+      node.addEventListener('mouseout', () => {
+        // Reset descriptions
+        rdfTitle.innerHTML = 'Detail Hubungan Semantik';
+        rdfDesc.innerHTML = 'Arahkan kursor Anda pada node lingkaran di atas gulungan untuk membedah relasi Subjek-Predikat-Objek serta penjelasannya sesuai standar Semantic Web.';
+        rdfCard.style.borderColor = 'var(--card-border)';
+        rdfCard.style.boxShadow = 'none';
+
+        // Reset SVG link opacity
+        document.querySelectorAll('.graph-link').forEach(link => {
+          link.style.opacity = '0.6';
+          link.style.strokeWidth = '1.5px';
+        });
+      });
+    });
+
+    // ── Navbar Shrink on Scroll ──
+    const navbar = document.getElementById('main-header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 80) {
+        navbar.style.height = '60px';
+        navbar.style.borderBottomColor = 'rgba(255,255,255,0.1)';
+      } else {
+        navbar.style.height = '80px';
+        navbar.style.borderBottomColor = 'var(--card-border)';
+      }
+    }, { passive: true });
+
+    // ── Progress Bar Animation on Scroll (Intersection Observer) ──
+    const progressFills = document.querySelectorAll('.progress-fill');
+    const skillObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const targetWidth = el.style.width;
+          el.style.width = '0';
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              el.style.width = targetWidth;
+            });
+          });
+          skillObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.2 });
+    progressFills.forEach(bar => {
+      const savedWidth = bar.style.width;
+      bar.style.width = '0';
+      bar.dataset.targetWidth = savedWidth;
+      skillObserver.observe(bar);
+    });
+
+    // ── Wisteria Petal Particle System ──
+    const canvas = document.getElementById('petal-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    const COLORS = ['rgba(168,139,235,0.6)', 'rgba(0,243,255,0.4)', 'rgba(255,130,180,0.45)', 'rgba(197,155,39,0.35)'];
+    const SYMBOLS = ['藤', '❖', '◆', '✦', '✧', '⬡'];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    function spawnParticle() {
+      return {
+        x: Math.random() * canvas.width,
+        y: -20,
+        size: Math.random() * 14 + 8,
+        speedY: Math.random() * 0.5 + 0.2,
+        speedX: (Math.random() - 0.5) * 0.3,
+        rotation: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.02,
+        opacity: Math.random() * 0.5 + 0.2,
+        color: COLORS[Math.floor(Math.random() * COLORS.length)],
+        symbol: SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)]
+      };
+    }
+
+    for (let i = 0; i < 20; i++) {
+      const p = spawnParticle();
+      p.y = Math.random() * window.innerHeight;
+      particles.push(p);
+    }
+
+    function animatePetals() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, idx) => {
+        p.y += p.speedY;
+        p.x += p.speedX;
+        p.rotation += p.rotSpeed;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rotation);
+        ctx.globalAlpha = p.opacity;
+        ctx.fillStyle = p.color;
+        ctx.font = `${p.size}px Cinzel, serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(p.symbol, 0, 0);
+        ctx.restore();
+
+        if (p.y > canvas.height + 20) {
+          particles[idx] = spawnParticle();
+        }
+      });
+
+      if (particles.length < 30 && Math.random() < 0.02) {
+        particles.push(spawnParticle());
+      }
+
+      requestAnimationFrame(animatePetals);
+    }
+    animatePetals();
+
+  </script>
+</body>
+
+</html>
